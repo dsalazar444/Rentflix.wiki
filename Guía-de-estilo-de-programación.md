@@ -1,0 +1,1 @@
+Defina o (i) una guía de estilo de codificación manual que usted se invente, o (ii) explique cómo se debe usar Laravel Pint en su proyecto.
