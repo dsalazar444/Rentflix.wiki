@@ -1,11 +1,11 @@
-Descripción de la aplicación:
+## Descripción de la aplicación:
 
-Integrantes:
+## Integrantes:
 - Daniela Salazar Amaya
 - Laura Andrea Castrillón Fajardo
 - Samuel Martínez Arteaga
 
-Indice:
+## Indice:
 - Entregable
 - Guía de estilo de programación
 - Reglas de programación
