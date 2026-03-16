@@ -7,5 +7,5 @@
 
 ## Indice:
 - [[Entregable]]
-- Guía de estilo de programación
-- Reglas de programación
+- [[Guía de estilo de programación]]
+- [[Reglas de programación]]
