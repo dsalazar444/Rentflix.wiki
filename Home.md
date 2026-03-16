@@ -6,6 +6,6 @@
 - Samuel Martínez Arteaga
 
 ## Indice:
-- Entregable
+- [[Entregable]]
 - Guía de estilo de programación
 - Reglas de programación
