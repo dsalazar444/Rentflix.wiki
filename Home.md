@@ -13,5 +13,5 @@ The platform will operate similarly to the traditional rental model popularized 
 - [[Deliverable]]
 - [[Programming guide]]
 - [[Programming rules]]
-- [[Interesting feautres]]
+- [[Interesting features]]
 - [[Screenshots]]
