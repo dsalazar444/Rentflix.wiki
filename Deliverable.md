@@ -1,7 +1,9 @@
-## Logo del equipo:
+## Team logo:
 
-## Modelo verbal definitivo:
+<img width="500" height="260" alt="image" src="https://github.com/user-attachments/assets/822bc156-adb0-43d6-8c46-8b0d612b27ad" />
 
-## Diagrama de clases:
+## Definitive verbal model:
 
-## Diagrama de arquitectura:
+## Class diagram:
+
+## Architecture diagram:
