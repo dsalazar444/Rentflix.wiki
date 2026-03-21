@@ -24,4 +24,7 @@ The platform aims to combine the advantages of digital streaming with the tradit
 
 ## Class diagram:
 
+<img width="1083" height="766" alt="image" src="https://github.com/user-attachments/assets/5be0a10f-8aa7-4359-bed1-4cfc86f008a7" />
+
+
 ## Architecture diagram:
