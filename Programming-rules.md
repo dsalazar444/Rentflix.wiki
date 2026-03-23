@@ -2,8 +2,8 @@
 
 ## 1. Estructura de Nombramiento y Tipado (General)
 
-- **Archivos y Carpetas:**  
-  Todos los nombres de archivos y directorios deben utilizar la notación **camelCase**  
+- **Carpetas:**  
+  Todos los nombres de directorios deben utilizar la notación **camelCase**  
   (ej. `userProfile.php`, `adminServices/`).
 
 - **Funciones y Variables:**  
