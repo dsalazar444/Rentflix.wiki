@@ -40,7 +40,7 @@
 
 - **Nombramiento:**  
   Toda controlador debe ser nombrado usando la notación **PascalCase**
-(ej. `BillItem.php/`, `User.php`). 
+  (ej. `BillItem.php/`, `User.php`). 
 
 - **Prohibición de lógica:**  
   Los controladores actúan únicamente como **"agentes de tráfico"** (traffic hops).  
