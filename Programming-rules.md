@@ -4,7 +4,7 @@
 
 - **Carpetas:**  
   Todos los nombres de directorios deben utilizar la notación **camelCase**  
-  (ej. `userProfile.php`, `adminServices/`).
+  (ej. `views/`, `adminServices/`).
 
 - **Funciones y Variables:**  
   Se establece el uso de **camelCase** para el nombramiento de todas las funciones y variables dentro del código  
@@ -38,10 +38,13 @@
 
 ## 3. Reglas para Controladores
 
+- **Nombramiento:**  
+  Toda controlador debe ser nombrado usando la notación **PascalCase**
+(ej. `BillItem.php/`, `User.php`). 
+
 - **Prohibición de lógica:**  
   Los controladores actúan únicamente como **"agentes de tráfico"** (traffic hops).  
-  Su función es recibir la petición, asignar el trabajo a modelos o servicios y devolver una respuesta;  
-  **no deben contener lógica de negocio ni validaciones**.
+  Su función es recibir la petición, asignar el trabajo a modelos o servicios y devolver una respuesta; **no deben contener lógica de negocio ni validaciones**.
 
 - **Sin salida directa:**  
   Nunca uses `echo` o imprimas datos directamente; el controlador siempre debe retornar un objeto `View` o `RedirectResponse`.
