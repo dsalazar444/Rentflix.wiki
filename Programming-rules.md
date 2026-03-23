@@ -104,7 +104,7 @@
 Se adopta una convención estructurada para los mensajes de commit con el objetivo de mejorar la trazabilidad, legibilidad y automatización del flujo de desarrollo.
 
 ## Estructura general
-´´´
+```
 <tipo>(<alcance>)!: <descripción>
 ```
 
@@ -143,13 +143,14 @@ Se adopta una convención estructurada para los mensajes de commit con el objeti
 ---
 
 ## Cuerpo y footer (opcional)
-´´´
+```
 <línea en blanco>
 <cuerpo opcional>
 
 <línea en blanco>
 
-<footer opcional> ```
+<footer opcional> 
+```
 
 ---
 
