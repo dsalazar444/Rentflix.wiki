@@ -28,3 +28,6 @@ The platform aims to combine the advantages of digital streaming with the tradit
 
 
 ## Architecture diagram:
+
+<img width="1000" height="800" alt="Diagrama en blanco (1)" src="https://github.com/user-attachments/assets/d66c7c6d-acae-49c8-96ac-c5b90a8a4773" />
+
