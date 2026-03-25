@@ -8,7 +8,7 @@ A visual walkthrough of the main modules of the application.
 
 <img width="860" alt="Administration Panel - View 1" src="https://github.com/user-attachments/assets/c04d942d-88de-4835-b9da-ff5ea117aa08" />
 
-
+<br>
 <img width="860" alt="Administration Panel - View 2" src="https://github.com/user-attachments/assets/6cd569dc-1e5f-4e95-907f-3f7a107c90b6" />
 
 ---
@@ -29,5 +29,6 @@ A visual walkthrough of the main modules of the application.
 
 <img width="860" alt="Shopping Cart - View 1" src="https://github.com/user-attachments/assets/e3524158-41f7-47d4-af60-93835d23dc5f" />
 
+<br>
 
 <img width="860" alt="Shopping Cart - View 2" src="https://github.com/user-attachments/assets/06a08c6c-d9fe-45fc-95f3-ec13752f7124" />
