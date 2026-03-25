@@ -39,7 +39,7 @@ This feature is located in BillController within the download() method
 
 <img width="635" height="200" alt="image" src="https://github.com/user-attachments/assets/8777e26f-fc55-4599-8ca1-2eebfdd94163" />
 
-Send invoice via email 
+## Send invoice via email 
 This feature is located in Mail/InoviceMail within , it's used in BillController within send() method
 
 <img width="531" height="642" alt="image" src="https://github.com/user-attachments/assets/20f2374d-8ed7-4ab4-9ec8-05387a338b9d" />
