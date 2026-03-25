@@ -1,58 +1,106 @@
-# Development Standards
+<html><head></head><body><h1>Programming Rules</h1>
+<blockquote>
+<p>These are <strong>non-negotiable structural rules</strong>. Every violation degrades architecture integrity and will be flagged in code review.</p>
+</blockquote>
+<hr>
+<h2>Table of Contents</h2>
+<ul>
+<li><a href="https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#1-strict-typing">1. Strict Typing</a></li>
+<li><a href="https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#2-routes">2. Routes</a></li>
+<li><a href="https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#3-controllers">3. Controllers</a></li>
+<li><a href="https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#4-models">4. Models</a></li>
+<li><a href="https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#5-views-blade">5. Views (Blade)</a></li>
+<li><a href="https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#6-database-and-migrations">6. Database and Migrations</a></li>
+<li><a href="https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#7-security">7. Security</a></li>
+<li><a href="https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#8-single-language">8. Single Language</a></li>
+<li><a href="https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#9-commit-convention">9. Commit Convention</a></li>
+</ul>
+<hr>
+<h2>1. Strict Typing</h2>
+<p>Every function or method <strong>must</strong> declare both input parameter types and return types. No exceptions.</p>
+<pre><code class="language-php">function save(Request $request): void { ... }
+public function getTotal(float $subtotal): float { ... }
+</code></pre>
+<hr>
+<h2>2. Routes</h2>
+<h3>Controller Binding</h3>
+<p>Every route <strong>must</strong> be bound to a controller method. Closures/anonymous functions are <strong>not allowed</strong>.</p>
+<h3>Named Routes</h3>
+<p>Every route must have a unique name via <code>-&gt;name()</code>, following the <code>resource.action</code> convention.</p>
+<pre><code class="language-php">Route::get('/products', [ProductController::class, 'index'])-&gt;name('product.index');
+Route::post('/products', [ProductController::class, 'store'])-&gt;name('product.store');
+</code></pre>
+<h3>Single File</h3>
+<p>All routes must live in a <strong>single</strong> <code>routes/web.php</code> file.</p>
+<h3>Return Type per HTTP Method</h3>
+
+HTTP Method | Required Return
+-- | --
+GET | return view(...)
+POST, PUT, PATCH, DELETE | return redirect(...)
+
+
+<h3>Formatting Rules for the Description</h3>
+<ul>
+<li>Must be in <strong>lowercase</strong></li>
+<li>Must use <strong>imperative mood</strong> (<code>add</code>, <code>fix</code>, <code>remove</code>)</li>
+<li>Must <strong>not</strong> end with a period</li>
+</ul>
+<h3>Examples</h3>
+<pre><code>feat(products): add image upload to product form
+fix(auth): resolve session expiration on idle timeout
+refactor(orders): extract tax calculation to service class
+chore(deps): update laravel framework to v11.x
+feat(billing)!: change invoice number format — breaks existing references
+</code></pre>
+<h3>Body and Footer (Optional)</h3>
+<pre><code>&lt;blank line&gt;
+&lt;optional body: explains WHY the change was made&gt;
+
+&lt;blank line&gt;
+&lt;optional footer: breaking change notes or issue references, e.g. Closes #42&gt;
+</code></pre>
+<hr>
+<blockquote>
+<p><strong>Note:</strong> If a teammate pushes code that violates these rules, refer them to this document. Rules exist to prevent progressive architecture degradation — enforce them early.</p>
+</blockquote></body></html># Programming Rules
+
+> These are **non-negotiable structural rules**. Every violation degrades architecture integrity and will be flagged in code review.
+
+---
 
 ## Table of Contents
 
-- [1. Naming and Typing Conventions](#1-naming-and-typing-conventions)
-- [2. Routes (`routes/web.php`)](#2-routes-routeswebphp)
-- [3. Controllers](#3-controllers)
-- [4. Models](#4-models)
-- [5. Views (Blade)](#5-views-blade)
-- [6. Database and Migrations](#6-database-and-migrations)
-- [7. PHP Comments](#7-php-comments)
-- [Commit Convention](#commit-convention)
+- [[1. Strict Typing](https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#1-strict-typing)](#1-strict-typing)
+- [[2. Routes](https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#2-routes)](#2-routes)
+- [[3. Controllers](https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#3-controllers)](#3-controllers)
+- [[4. Models](https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#4-models)](#4-models)
+- [[5. Views (Blade)](https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#5-views-blade)](#5-views-blade)
+- [[6. Database and Migrations](https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#6-database-and-migrations)](#6-database-and-migrations)
+- [[7. Security](https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#7-security)](#7-security)
+- [[8. Single Language](https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#8-single-language)](#8-single-language)
+- [[9. Commit Convention](https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#9-commit-convention)](#9-commit-convention)
 
 ---
 
-## 1. Naming and Typing Conventions
+## 1. Strict Typing
 
-### Folders
-All directory names must use **camelCase** notation.
-
-```
-views/
-adminServices/
-```
-
-### Functions and Variables
-All functions and variables must use **camelCase** naming throughout the codebase.
-
-```php
-public function getData() { ... }
-$newProduct = ...;
-```
-
-### Strict Typing
-Every function or method **must** declare both the input parameter type and the return type.
+Every function or method **must** declare both input parameter types and return types. No exceptions.
 
 ```php
 function save(Request $request): void { ... }
+public function getTotal(float $subtotal): float { ... }
 ```
-
-### Single Language
-Mixing languages is **strictly prohibited**. All code and database definitions must remain consistent in a single language.
-
-### Comments in English
-All code comments must be written exclusively in **English**. See [Section 7](#7-php-comments) for formatting rules.
 
 ---
 
-## 2. Routes (`routes/web.php`)
+## 2. Routes
 
 ### Controller Binding
-Every route must be bound to a **controller method**. Anonymous functions (closures) are not allowed.
+Every route **must** be bound to a controller method. Closures/anonymous functions are **not allowed**.
 
 ### Named Routes
-Every route must have a unique name assigned via `->name()`, following the `resource.action` convention.
+Every route must have a unique name via `->name()`, following the `resource.action` convention.
 
 ```php
 Route::get('/products', [ProductController::class, 'index'])->name('product.index');
@@ -60,7 +108,7 @@ Route::post('/products', [ProductController::class, 'store'])->name('product.sto
 ```
 
 ### Single File
-A **single route file** (`web.php`) must be maintained to centralize all system access points.
+All routes must live in a **single** `routes/web.php` file.
 
 ### Return Type per HTTP Method
 
@@ -69,41 +117,18 @@ A **single route file** (`web.php`) must be maintained to centralize all system 
 | `GET` | `return view(...)` |
 | `POST`, `PUT`, `PATCH`, `DELETE` | `return redirect(...)` |
 
-```php
-// GET route handler → must return a view
-public function index(): View
-{
-    return view('products.index', $viewData);
-}
-
-// POST route handler → must return a redirect
-public function store(Request $request): RedirectResponse
-{
-    // ...
-    return redirect()->route('product.index');
-}
-```
-
 ---
 
 ## 3. Controllers
 
-### Naming
-Controllers must be named in **PascalCase**.
-
-```
-BillItemController.php
-UserController.php
-```
-
 ### No Business Logic
-Controllers act solely as **traffic agents**. Their only responsibility is to receive the request, delegate work to models or services, and return a response. Business logic and validations are **not allowed** inside controllers.
+Controllers are **traffic agents only**. They receive requests, delegate to models/services, and return responses. Business logic and validation rules belong in models or service classes.
 
 ### No Direct Output
-Never use `echo` or print data directly. A controller must always return a `View` or `RedirectResponse` object.
+`echo` and direct print statements are **forbidden**. Always return a `View` or `RedirectResponse`.
 
 ### Data Passing
-All variables passed to a view must be encapsulated in a standardized array named `$viewData[]`.
+All variables passed to views must be wrapped in a `$viewData[]` array.
 
 ```php
 public function index(): View
@@ -119,16 +144,8 @@ public function index(): View
 
 ## 4. Models
 
-### Naming
-Model classes must be named in **English, singular, and PascalCase**.
-
-```
-Product.php
-OrderItem.php
-```
-
 ### Encapsulation
-Direct attribute access is **prohibited**. Getters and setters (Accessors and Mutators) must be defined and used for all data interactions.
+Direct attribute access is **prohibited**. All data interactions must go through Accessors and Mutators.
 
 ```php
 // Accessor
@@ -144,27 +161,18 @@ public function setNameAttribute(string $value): void
 }
 ```
 
-### Attribute Documentation
-Dynamic attributes must be listed as **comments at the top of the class**, including `created_at` and `updated_at`.
-
-```php
-/**
- * @property int    $id
- * @property string $name
- * @property float  $price
- * @property \Carbon\Carbon $created_at
- * @property \Carbon\Carbon $updated_at
- */
-class Product extends Model { ... }
-```
-
-### Security and Efficiency
-The `protected $fillable` property **must** be defined. **Eager Loading** (via the `with()` method) must be used to optimize queries and prevent the N+1 problem.
+### Mass Assignment Protection
+`protected $fillable` **must** be defined in every model. Never use `$guarded = []` without justification.
 
 ```php
 protected $fillable = ['name', 'price', 'category_id'];
+```
 
-// Correct usage
+### Eager Loading
+The `with()` method **must** be used to prevent N+1 query problems.
+
+```php
+// Correct
 $products = Product::with('category')->get();
 ```
 
@@ -173,24 +181,7 @@ $products = Product::with('category')->get();
 ## 5. Views (Blade)
 
 ### Blade Files Only
-All views must be `.blade.php` files and must extend a base layout.
-
-```php
-@extends('layouts.app')
-```
-
-### No Raw PHP
-The use of `<?php ?>` tags inside views is **prohibited**. Only Blade directives are allowed.
-
-```php
-@if($products->isEmpty())
-    <p>No products found.</p>
-@endif
-
-@foreach($products as $product)
-    <p>{{ $product->getName() }}</p>
-@endforeach
-```
+All views must be `.blade.php` files. Raw PHP tags (`<?php ?>`) are **forbidden** inside views.
 
 ### CSRF Protection
 The `@csrf` directive is **mandatory** in every form.
@@ -202,85 +193,67 @@ The `@csrf` directive is **mandatory** in every form.
 </form>
 ```
 
+### Layout Inheritance
+Every view must extend a base layout.
+
+```php
+@extends('layouts.app')
+```
+
+### Use Named Routes in Views
+Always reference routes by name, never by hardcoded URL.
+
+```html
+{{-- Correct --}}
+<a href="{{ route('product.index') }}">Products</a>
+
+{{-- Wrong --}}
+<a href="/products">Products</a>
+```
+
 ---
 
 ## 6. Database and Migrations
 
-### Table Names
-Table names must be in **plural and snake_case**.
-
-```
-products
-order_items
-bill_payments
-```
-
-### Timestamps
-The `$table->timestamps()` method is **mandatory** in every migration.
-
-```php
-public function up(): void
-{
-    Schema::create('products', function (Blueprint $table) {
-        $table->id();
-        $table->string('name');
-        $table->timestamps(); // required
-    });
-}
-```
+### Timestamps Required
+`$table->timestamps()` is **mandatory** in every migration.
 
 ### CLI Generation
-Migrations must always be generated via the command line to ensure correct **chronological ordering** through the file timestamp.
+Migrations must always be created via Artisan to preserve chronological ordering.
 
 ```bash
 php artisan make:migration create_products_table
 ```
 
----
-
-## 7. PHP Comments
-
-All comments must be written in **English** (see [Section 1](#1-naming-and-typing-conventions)).
-
-### Single-Line Comments
-Use `//` followed by a **single leading space** before the comment text.
-
-```php
-// Retrieve all active products with their categories
-$products = Product::with('category')->where('active', true)->get();
-```
-
-> ❌ Incorrect: `//no space`, `//  double space`, `# hash style`
-
-### Multi-Line Comments
-Use the `/* ... */` block style, with each line of content on its own line.
-
-```php
-/*
- * Calculate the total price including taxes.
- * This method applies the regional tax rate
- * based on the user's billing address.
- */
-public function calculateTotal(float $subtotal): float { ... }
-```
-
-> ❌ Incorrect: inline block comments like `/* comment */` on a single line for multi-line intent.
-
-### DocBlocks
-Use the standard PHPDoc format for classes, methods, and properties.
-
-```php
-/**
- * Store a newly created product in the database.
- */
-public function store(Request $request): RedirectResponse { ... }
-```
+### No Direct Schema Editing
+Never modify a migration file that has already been run in any shared environment. Create a new migration instead.
 
 ---
 
-## Commit Convention
+## 7. Security
 
-A structured commit message format is adopted to improve traceability, readability, and automation of the development workflow.
+### Input Validation
+All incoming request data **must** be validated before use. Use Form Request classes for complex validations.
+
+```php
+public function store(StoreProductRequest $request): RedirectResponse
+{
+    // $request is already validated at this point
+}
+```
+
+### Authentication & Authorization
+Route groups with sensitive operations must be protected by `auth` middleware. Authorization logic must use Gates or Policies — never inline role checks in controllers.
+
+---
+
+## 8. Single Language
+
+Mixing languages in code, variable names, or database definitions is **strictly prohibited**. Pick one language (English is the project standard) and apply it everywhere.
+
+---
+
+## 9. Commit Convention
 
 ### General Structure
 
@@ -304,20 +277,17 @@ A structured commit message format is adopted to improve traceability, readabili
 | `feat` | New feature |
 | `fix` | Bug fix |
 | `docs` | Documentation changes only |
-| `style` | Formatting changes (spaces, linting — no functional impact) |
+| `style` | Formatting changes (no functional impact) |
 | `refactor` | Code restructuring without functional change |
 | `test` | Adding or fixing tests |
 | `chore` | Maintenance tasks (build, dependencies, config) |
 | `perf` | Performance improvements |
 
-### Formatting Rules
+### Formatting Rules for the Description
 
-The description must:
-- Be in **lowercase**
-- Use the **imperative mood** (e.g., `add`, `fix`, `remove`)
-- **Not** end with a period
-
-The scope should be concise and representative of the affected module.
+- Must be in **lowercase**
+- Must use **imperative mood** (`add`, `fix`, `remove`)
+- Must **not** end with a period
 
 ### Examples
 
@@ -333,15 +303,12 @@ feat(billing)!: change invoice number format — breaks existing references
 
 ```
 <blank line>
-<optional body>
+<optional body: explains WHY the change was made>
 
 <blank line>
-
-<optional footer>
+<optional footer: breaking change notes or issue references, e.g. Closes #42>
 ```
-
-The body provides context for *why* the change was made. The footer is used for breaking change notes or issue references (e.g., `Closes #42`).
 
 ---
 
-> **Note:** If a teammate pushes a commit that does not follow these rules, refer them to this documentation. The goal is to maintain a clean and consistent architecture, avoiding progressive code degradation.
+> **Note:** If a teammate pushes code that violates these rules, refer them to this document. Rules exist to prevent progressive architecture degradation — enforce them early.
