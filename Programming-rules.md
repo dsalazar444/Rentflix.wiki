@@ -66,21 +66,6 @@ feat(billing)!: change invoice number format — breaks existing references
 </blockquote></body></html># Programming Rules
 
 > These are **non-negotiable structural rules**. Every violation degrades architecture integrity and will be flagged in code review.
-
----
-
-## Table of Contents
-
-- [[1. Strict Typing](https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#1-strict-typing)](#1-strict-typing)
-- [[2. Routes](https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#2-routes)](#2-routes)
-- [[3. Controllers](https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#3-controllers)](#3-controllers)
-- [[4. Models](https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#4-models)](#4-models)
-- [[5. Views (Blade)](https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#5-views-blade)](#5-views-blade)
-- [[6. Database and Migrations](https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#6-database-and-migrations)](#6-database-and-migrations)
-- [[7. Security](https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#7-security)](#7-security)
-- [[8. Single Language](https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#8-single-language)](#8-single-language)
-- [[9. Commit Convention](https://claude.ai/chat/3302bad3-5472-4d9e-8751-555c0ad5f6eb#9-commit-convention)](#9-commit-convention)
-
 ---
 
 ## 1. Strict Typing
