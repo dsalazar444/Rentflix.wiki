@@ -67,43 +67,6 @@ feat(billing)!: change invoice number format — breaks existing references
 
 > These are **non-negotiable structural rules**. Every violation degrades architecture integrity and will be flagged in code review.
 ---
-
-## 1. Strict Typing
-
-Every function or method **must** declare both input parameter types and return types. No exceptions.
-
-```php
-function save(Request $request): void { ... }
-public function getTotal(float $subtotal): float { ... }
-```
-
----
-
-## 2. Routes
-
-### Controller Binding
-Every route **must** be bound to a controller method. Closures/anonymous functions are **not allowed**.
-
-### Named Routes
-Every route must have a unique name via `->name()`, following the `resource.action` convention.
-
-```php
-Route::get('/products', [ProductController::class, 'index'])->name('product.index');
-Route::post('/products', [ProductController::class, 'store'])->name('product.store');
-```
-
-### Single File
-All routes must live in a **single** `routes/web.php` file.
-
-### Return Type per HTTP Method
-
-| HTTP Method | Required Return |
-|---|---|
-| `GET` | `return view(...)` |
-| `POST`, `PUT`, `PATCH`, `DELETE` | `return redirect(...)` |
-
----
-
 ## 3. Controllers
 
 ### No Business Logic
