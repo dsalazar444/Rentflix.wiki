@@ -1,6 +1,6 @@
 # Programming Style Guide
 
-Before every push, run:
+Before every commit, run:
 
 ```bash
 ./vendor/bin/pint
