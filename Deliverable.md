@@ -31,3 +31,5 @@ https://lucid.app/lucidchart/ff770a6d-b242-4d74-a217-ee4a3e0698a3/edit?viewport_
 ## Architecture diagram:
 
 https://drive.google.com/file/d/1-yjxIBHiHTjwA__u5jDBW8w1ZnrGDSNq/view?usp=sharing
+
+It is recommended to open it with draw.io
