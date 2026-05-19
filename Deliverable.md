@@ -30,6 +30,4 @@ https://lucid.app/lucidchart/ff770a6d-b242-4d74-a217-ee4a3e0698a3/edit?viewport_
 
 ## Architecture diagram:
 
-<img width="1000" height="800" alt="Diagrama en blanco (1)" src="https://github.com/user-attachments/assets/d66c7c6d-acae-49c8-96ac-c5b90a8a4773" />
-
-https://lucid.app/lucidchart/47841ade-9dc8-4f54-81a1-23308465f26d/edit?viewport_loc=483%2C-1012%2C2577%2C1405%2C0_0&invitationId=inv_86ec6a56-c4a1-4ecf-be91-74a17d24f110
+https://drive.google.com/file/d/1-yjxIBHiHTjwA__u5jDBW8w1ZnrGDSNq/view?usp=sharing
