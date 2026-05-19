@@ -1,9 +1,5 @@
 # Programming Style Guide
 
-> This document defines **how code should look and read**. Consistent style reduces cognitive load, speeds up reviews, and keeps the codebase predictable for everyone.
-
----
-
 Before every push, run:
 
 ```bash
