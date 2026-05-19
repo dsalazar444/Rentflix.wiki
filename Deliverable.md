@@ -24,9 +24,9 @@ The platform aims to combine the advantages of digital streaming with the tradit
 
 ## Class diagram:
 
-<img width="1000" height="800" alt="Clase UML" src="https://github.com/user-attachments/assets/5b7148c6-5802-4e38-94f8-3a448397fa9c" />
+<img width="1467" height="1090" alt="image" src="https://github.com/user-attachments/assets/57060456-9327-4bf0-955d-3dacdc779c8b" />
 
-https://lucid.app/lucidchart/ebd250f7-a5b8-45cb-a767-61548ad0efd2/edit?viewport_loc=150%2C74%2C1863%2C989%2CHWEp-vi-RSFO&invitationId=inv_5be4bd7c-6ceb-412c-b382-4c654e8e149b
+https://lucid.app/lucidchart/ff770a6d-b242-4d74-a217-ee4a3e0698a3/edit?viewport_loc=185%2C83%2C1565%2C701%2CHWEp-vi-RSFO&invitationId=inv_b3b8751a-5a39-418a-9769-8793ac18606e
 
 ## Architecture diagram:
 
